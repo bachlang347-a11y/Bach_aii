@@ -1,0 +1,37 @@
+
+name: Build BACH AI APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lay ma nguon
+        uses: actions/checkout@v4
+
+      - name: Cai Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Cai Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Bien dich APK
+        run: gradle assembleDebug
+
+      - name: Tai APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BACH-AI-APK
+          path: app/build/outputs/apk/debug/*.apk
